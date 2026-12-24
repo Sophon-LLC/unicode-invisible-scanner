@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none';">
+  <title>隐形字符与 AI 暗藏指令扫描清洗 · 纯本机零上传 | Invisible Unicode Scanner</title>
+  <meta name="description" content="粘贴网页或 AI 复制的文案、提示词、合同编号或代码，1 秒显形零宽空格、双向反转符与 Unicode 标签区暗藏指令，一键清洗复制。CSP connect-src 'none' 锁死零上传，断网可用。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="隐形字符与 AI 暗藏指令扫描清洗 · 0 字节上传">
+  <meta property="og:description" content="看着 5 个字母实测 11 个字符？纯浏览器本机显形 U+200B 零宽、U+202E 反转与 U+E0000 暗藏标签，一键清洗。">
+  <meta property="og:image" content="./og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Invisible Unicode & Prompt-Tag Scanner · 0 Bytes Uploaded">
+  <meta name="twitter:description" content="Reveal hidden zero-width spaces, bidi overrides (U+202E), and invisible Unicode Tag payloads right in local browser RAM.">
+  <meta name="twitter:image" content="./og-card.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23161715'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Menlo,monospace' font-size='26' fill='%23D8B388'%3EU+%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --paper: #f7f5ef;
+      --card: #fffefa;
+      --ink: #1e1d1a;
+      --muted: #666056;
+      --rule: #dcd6c9;
+      --accent: #2c5548;
+      --danger: #8c2d19;
+      --danger-bg: #fcf2ee;
+      --warn: #7a5210;
+      --warn-bg: #fbf6ea;
+      --ok: #215743;
+      --ok-bg: #eff7f3;
+      --tag-c: #5b2e78;
+      --tag-bg: #f6effb;
+      --serif: Georgia, "Songti SC", "STSong", "Noto Serif SC", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+      --mono: "SF Mono", Menlo, ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--paper); color: var(--ink); font: 15px/1.68 var(--sans); -webkit-font-smoothing: antialiased; }
+    main { max-width: 1060px; margin: 0 auto; padding: 34px clamp(16px, 4vw, 40px) 72px; }
+    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--rule); font-size: 12px; letter-spacing: 0.08em; color: var(--muted); }
+    .brand { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .brand strong { font-family: var(--serif); font-size: 15px; color: var(--ink); }
+    .pill-zero { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--rule); border-radius: 999px; background: var(--card); color: var(--accent); font-size: 12px; }
+    .pill-zero::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    .lang-toggle { display: inline-flex; border: 1px solid var(--rule); border-radius: 3px; overflow: hidden; background: var(--card); }
+    .lang-toggle button { border: 0; background: transparent; padding: 5px 12px; font: 12px var(--sans); color: var(--muted); cursor: pointer; }
+    .lang-toggle button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+    header.hero { padding: 28px 0 22px; }
+    h1 { font-family: var(--serif); font-size: clamp(27px, 4vw, 40px); font-weight: 600; line-height: 1.28; max-width: 24ch; }
+    .subtitle { margin-top: 10px; max-width: 68ch; color: var(--muted); font-size: 15px; }
+    .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+    .panel { min-width: 0; background: var(--card); border: 1px solid var(--rule); padding: 20px; border-radius: 4px; }
+    .panel h2 { font-family: var(--serif); font-size: 18px; font-weight: 600; margin-bottom: 12px; }
+    .demo-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    button.btn { font: 13px/1.3 var(--sans); padding: 8px 12px; border-radius: 3px; border: 1px solid var(--rule); background: var(--card); color: var(--ink); cursor: pointer; }
+    button.btn:hover { border-color: var(--ink); }
+    button.btn-primary { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 500; padding: 9px 16px; }
+    button.btn-accent { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 500; padding: 9px 14px; }
+    textarea#text-input { width: 100%; min-height: 210px; font: 14px/1.68 var(--mono); padding: 12px; border: 1px solid var(--rule); border-radius: 3px; background: #fff; color: var(--ink); resize: vertical; }
+    .actions { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .verdict { border: 1px solid var(--rule); border-left-width: 4px; padding: 14px 16px; border-radius: 3px; margin-bottom: 14px; background: #faf8f3; }
+    .verdict.FOUND { border-color: var(--danger); background: var(--danger-bg); color: var(--danger); }
+    .verdict.CLEAN { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
+    .verdict-title { font-family: var(--serif); font-size: 17px; font-weight: 600; margin-bottom: 5px; }
+    .verdict-desc { font-size: 13.5px; color: var(--ink); line-height: 1.56; }
+    .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+    .metric { border: 1px solid var(--rule); padding: 9px 10px; border-radius: 3px; background: #faf8f3; }
+    .metric span { display: block; font-size: 11px; color: var(--muted); }
+    .metric strong { font: 600 17px var(--mono); color: var(--ink); }
+    .payload-box { border: 1px solid #d5bce5; border-left: 4px solid var(--tag-c); background: var(--tag-bg); color: var(--tag-c); padding: 11px 13px; border-radius: 3px; margin-bottom: 14px; font-size: 13px; }
+    .payload-box code { display: block; margin-top: 4px; font: 600 14px var(--mono); color: var(--ink); word-break: break-all; }
+    .xray { font: 13.5px/1.9 var(--mono); background: #171817; color: #ece8df; padding: 14px 16px; border-radius: 4px; white-space: pre-wrap; word-break: break-word; }
+    .chip { display: inline-block; padding: 1px 6px; margin: 0 2px; border-radius: 3px; font-size: 11.5px; font-weight: 600; vertical-align: baseline; }
+    .chip-zero_width { background: #4a3512; color: #f4d38d; border: 1px solid #8a6421; }
+    .chip-bidi_control { background: #4d1c16; color: #f7a499; border: 1px solid #9c382c; }
+    .chip-unicode_tag { background: #3b1f4f; color: #e2b9ff; border: 1px solid #7d47a6; }
+    .clean-preview { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--rule); }
+    .clean-preview h3 { font-size: 13px; color: var(--ok); margin-bottom: 6px; }
+    .clean-preview pre { font: 13px/1.6 var(--mono); background: #faf8f3; border: 1px solid var(--rule); padding: 10px 12px; border-radius: 3px; white-space: pre-wrap; word-break: break-word; }
+    .receipt-box { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--rule); }
+    .receipt-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 12.5px; color: var(--accent); font-weight: 600; }
+    .receipt-box img { display: block; width: 100%; max-width: 340px; border-radius: 4px; border: 1px solid var(--rule); }
+    footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--muted); }
+    footer a { color: var(--accent); text-underline-offset: 3px; }
+    @media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="topbar">
+      <div class="brand">
+        <strong data-i18n="brandTitle">隐形字符与暗藏指令扫描器</strong>
+        <span class="pill-zero" data-i18n="zeroBadge">纯本机内存解析 · CSP 锁死零外连</span>
+      </div>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" id="btn-zh" aria-pressed="true">中文</button>
+        <button type="button" id="btn-en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+
+    <header class="hero">
+      <h1 data-i18n="heroTitle">复制粘贴的文字看着正常，1 秒透视藏在里面的隐形字符</h1>
+      <p class="subtitle" data-i18n="heroSub">
+        粘贴来自网页、邮件或 AI 对话的文案、提示词、合同编号与代码，瞬间显形零宽空格（U+200B）、双向反转符（U+202E）和 Unicode 标签区隐藏指令（U+E0020–E007E），并一键清洗还原纯净文本。全程零上传，断网可用。
+      </p>
+    </header>
+
+    <div class="grid">
+      <section class="panel" aria-label="Input">
+        <h2 data-i18n="inputTitle">1. 粘贴待检文本（仅留在本机内存）</h2>
+        <div class="demo-row">
+          <button type="button" class="btn" id="btn-demo" data-i18n="demoBtn">载入三类隐形陷阱样本</button>
+          <button type="button" class="btn" id="btn-clear" data-i18n="clearBtn">清空</button>
+        </div>
+        <textarea id="text-input" spellcheck="false"></textarea>
+        <div class="actions">
+          <button type="button" class="btn btn-accent" id="btn-clean-copy" data-i18n="cleanCopyBtn">一键清洗并复制纯净文本</button>
+          <button type="button" class="btn" id="btn-replace" data-i18n="replaceBtn">直接替换左侧为纯净文本</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="X-Ray Result">
+        <h2 data-i18n="resultTitle">2. 码点透视与隐藏负载解码</h2>
+        <div id="result-root"></div>
+        <div class="actions">
+          <button type="button" class="btn" id="btn-receipt" data-i18n="receiptBtn">导出脱敏透视卡 (PNG · 零原文)</button>
+        </div>
+        <div class="receipt-box" id="receipt-box" hidden>
+          <div class="receipt-head">
+            <span data-i18n="receiptReady">已生成零原文脱敏透视卡（不含粘贴内容与暗文）</span>
+            <a class="btn btn-primary" id="receipt-download" download="unicode-xray-receipt.png" data-i18n="receiptDownload" style="text-decoration:none;">下载 PNG</a>
+          </div>
+          <img id="receipt-preview" alt="Zero-PII Unicode X-Ray Receipt">
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <span data-i18n="footerLeft">请致天下AI · Eli 开源文本透明小工具（MIT · 零追踪 · CSP connect-src 'none'）</span>
+      <span>
+        <span data-i18n="footerRightPrefix">克制的本地桌面与办公工具：</span>
+        <a href="https://heycue.io/" target="_blank" rel="noopener">HeyCue</a>
+        <span> · </span>
+        <a href="https://cueoffice.ai/" target="_blank" rel="noopener">Cue Office</a>
+      </span>
+    </footer>
+  </main>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>

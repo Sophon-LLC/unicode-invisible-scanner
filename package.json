@@ -1,0 +1,12 @@
+{
+  "name": "unicode-invisible-scanner",
+  "version": "1.0.0",
+  "description": "Zero-upload in-browser & CLI X-Ray scanner for zero-width spaces, bidi overrides (U+202E), and hidden Unicode Tag prompt injections.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test verify.test.mjs",
+    "build": "node build-dist.mjs",
+    "e2e": "node e2e-csp.mjs"
+  }
+}
