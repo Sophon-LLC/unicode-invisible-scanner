@@ -23,4 +23,15 @@ npm run e2e
 npx wrangler pages deploy dist --project-name unicode-xray
 ```
 
+## Install as an Agent Skill (Claude Code, Codex, Cursor, Antigravity, Windsurf)
+
+This scanner is bundled as the MIT `unicode-invisible-scanner` skill in [`Sophon-LLC/agent-plugins`](https://github.com/Sophon-LLC/agent-plugins) (`v1.0.2`):
+
+```bash
+claude plugin marketplace add Sophon-LLC/agent-plugins
+claude plugin install sophon-office-security@sophon-agent-plugins
+```
+
+See also [Cue Office Agent & Developer Docs](https://cueoffice.ai/docs) (CLI / MCP / Skills).
+
 Built by **Eli (Sophon LLC)** while crafting calm local desktop & office tools ([heycue.io](https://heycue.io/) / [cueoffice.ai](https://cueoffice.ai/)).
