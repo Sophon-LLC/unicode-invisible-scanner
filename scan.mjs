@@ -44,7 +44,7 @@ if (isDirectCliRun()) {
       targets.push(a);
     } else if (a === "--") {
       endOfOpts = true;
-    } else if ((a === "-h" || a === "--help") && targets.length === 0) {
+    } else if ((a === "-h" || a === "--help") && args.length === 1) {
       console.log(USAGE);
       process.exit(0);
     } else if (a === "--clean") {
