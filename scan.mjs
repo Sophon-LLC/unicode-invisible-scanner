@@ -31,10 +31,6 @@ function isDirectCliRun() {
 
 if (isDirectCliRun()) {
   const args = process.argv.slice(2);
-  if (args.includes("-h") || args.includes("--help")) {
-    console.log(USAGE);
-    process.exit(0);
-  }
   if (args.length === 0) {
     console.error(`Missing input file path (or '-' for stdin).\n${USAGE}`);
     process.exit(2);
@@ -48,6 +44,9 @@ if (isDirectCliRun()) {
       targets.push(a);
     } else if (a === "--") {
       endOfOpts = true;
+    } else if ((a === "-h" || a === "--help") && targets.length === 0) {
+      console.log(USAGE);
+      process.exit(0);
     } else if (a === "--clean") {
       cleanMode = true;
     } else if (a === "-") {
