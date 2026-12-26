@@ -29,8 +29,8 @@ const I18N = {
     receiptReady: "已生成工作群防坑提醒卡（不含粘贴原文与解码暗文，可直接转发）",
     receiptDownload: "下载 PNG",
     emptyHint: "请在左侧粘贴任意文本，或点击「载入三类隐形陷阱样本」立即透视。",
-    footerLeft: "请致天下AI · Eli 开源文本透明小工具（MIT · 零追踪 · CSP connect-src 'none'）",
-    footerRightPrefix: "克制的本地桌面与办公工具：",
+    footerLeft: "© 2026 Cue · Sophon LLC · MIT 开源 · 零追踪 · CSP connect-src 'none'",
+    footerRightPrefix: "本地优先 Mac & Windows AI 助手：",
   },
   en: {
     brandTitle: "Invisible Unicode Scanner",
@@ -59,8 +59,8 @@ const I18N = {
     receiptReady: "Zero-text team warning card ready (never includes pasted text or payload)",
     receiptDownload: "Download PNG",
     emptyHint: "Paste any text on the left, or click 'Load 3-Trap Demo' to inspect live.",
-    footerLeft: "Built by Eli (Sophon LLC) · MIT · Zero tracking · CSP connect-src 'none'",
-    footerRightPrefix: "Calm local desktop & office tools: ",
+    footerLeft: "© 2026 Cue · Sophon LLC · MIT Open Source · CSP connect-src 'none'",
+    footerRightPrefix: "Local-first Mac & Windows AI: ",
   },
 };
 
@@ -175,11 +175,7 @@ input.addEventListener("input", () => {
 });
 
 function resolveInitialLang(searchParams) {
-  const explicit = (searchParams.get("lang") || "").toLowerCase();
-  if (explicit === "en") return "en";
-  if (explicit === "zh") return "zh";
-  const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
-  return langs.some((l) => /^zh\b/i.test(l)) ? "zh" : "en";
+  return (searchParams.get("lang") || "").toLowerCase() === "zh" ? "zh" : "en";
 }
 
 const params = new URLSearchParams(window.location.search);
