@@ -50,7 +50,7 @@ export function buildUnicodeReceiptModel(scan, lang = "zh") {
           badge: "TEAM HEADS-UP · INVISIBLE CODE POINTS",
           headline: "Copied text carries invisible characters",
           sub: hasPayload
-            ? `${total} code points total, only ${visible} visible—including a hidden Unicode Tag payload.`
+            ? `${total} code points total, only ${visible} visible - including a hidden Unicode Tag payload.`
             : `${total} code points total, only ${visible} visible. Strip before pasting into prod.`,
           accent: "#E48375",
           pillBg: "#2B1815",

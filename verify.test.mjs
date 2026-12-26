@@ -64,3 +64,17 @@ test("buildUnicodeReceiptModel produces anonymized bilingual card models with ze
     assert.equal(model.metrics.length, 4);
   }
 });
+
+test("scanText preserves legitimate Emoji ZWJ sequences like 👩‍💻 while still catching stray U+200D in normal text", () => {
+  const emojiText = "Engineer 👩‍💻 shipped family 👨‍👩‍👧‍👦 and heart ❤️‍🔥 safely";
+  const cleanRes = scanText(emojiText);
+  assert.equal(cleanRes.clean, true);
+  assert.equal(cleanRes.cleanedText, emojiText);
+  assert.ok(cleanRes.preservedEmojiZwj >= 5);
+
+  const mixed = "Engineer 👩‍💻 ID: A\u200DB";
+  const mixedRes = scanText(mixed);
+  assert.equal(mixedRes.clean, false);
+  assert.equal(mixedRes.counts.zero_width, 1);
+  assert.equal(mixedRes.cleanedText, "Engineer 👩‍💻 ID: AB");
+});
