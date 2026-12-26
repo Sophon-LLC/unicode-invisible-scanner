@@ -125,7 +125,7 @@ function applyLang(next, { swapDemo = false } = {}) {
   document.title =
     lang === "zh"
       ? "隐形字符与 AI 暗藏指令扫描清洗 · 纯本机零上传"
-      : "Invisible Unicode & Prompt-Tag Scanner — 0 Bytes Uploaded";
+      : "Invisible Unicode & Prompt-Tag Scanner - 0 Bytes Uploaded";
   $("btn-zh").setAttribute("aria-pressed", String(lang === "zh"));
   $("btn-en").setAttribute("aria-pressed", String(lang === "en"));
   const d = I18N[lang];

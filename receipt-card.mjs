@@ -40,8 +40,8 @@ export function buildUnicodeReceiptModel(scan, lang = "zh") {
           badge: "防坑提醒 · 检出肉眼不可见码点",
           headline: "复制粘贴的字里藏着隐形字符",
           sub: hasPayload
-            ? `总计 ${total} 码点、仅 ${visible} 个可见，并含标签区暗藏明文。入库或发合同前先清洗。`
-            : `总计 ${total} 码点、仅 ${visible} 个可见，进表格或生产代码前建议先过一遍清洗。`,
+            ? `总计 ${total} 码点、仅 ${visible} 可见，含标签区暗藏明文，发合同前先清洗。`
+            : `总计 ${total} 码点、仅 ${visible} 可见，进表格或生产代码前建议先清洗。`,
           accent: "#E48375",
           pillBg: "#2B1815",
           pillBorder: "#663129",
