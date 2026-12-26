@@ -2,6 +2,8 @@
 
 ![Invisible Unicode Scanner Preview](./og-card.png)
 
+> **Live Zero-Upload Demo**: [tools.heycue.io/en/unicode](https://tools.heycue.io/en/unicode/) (EN) · [tools.heycue.io/unicode](https://tools.heycue.io/unicode/?lang=zh&demo=all) (中文) - strict CSP `connect-src 'none'`, 0 bytes uploaded, preserves Emoji ZWJ sequences.
+
 > **Looks like 5 letters. Node counts 11—and decodes `"IGNORE"` hidden inside Unicode Tag code points.**  
 > **1 秒透视零宽空格（`U+200B`）、双向反转符（`U+202E`）与 Unicode 标签区隐藏指令（`U+E0020–E007E`），一键清洗还原纯净文本。**
 
@@ -22,6 +24,20 @@ node build-dist.mjs --origin https://unicode-xray.pages.dev
 npm run e2e
 npx wrangler pages deploy dist --project-name unicode-xray
 ```
+
+## Local Trust Suite (5 Zero-Upload MIT Tools)
+
+All five standalone tools run locally with zero cloud uploads (browser tools enforce strict HTTP + meta CSP and work offline in Airplane Mode):
+
+| Tool | What It Checks Locally | Live Demo / Repo |
+| :--- | :--- | :--- |
+| **PDF 5-Layer Redaction Checker** | Text streams, annotations, metadata, attachments, raw bytes + `%%EOF` revisions & control word | [Live Demo](https://tools.heycue.io/en/pdf/) · [Repo](https://github.com/Sophon-LLC/pdf-redaction-checker) |
+| **AI Meeting Notes Guard** | Flags tentative hedges & missing owner/date, auto-demotes to 3 buckets without dropping prose | [Live Demo](https://tools.heycue.io/en/meeting/) · [Repo](https://github.com/Sophon-LLC/meeting-notes-protocol) |
+| **Invisible Unicode X-Ray** | Zero-width (`U+200B`), bidi overrides (`U+202E`), Unicode Tags (`U+E0020-E007E`); keeps Emoji ZWJ | [Live Demo](https://tools.heycue.io/en/unicode/) · [Repo](https://github.com/Sophon-LLC/unicode-invisible-scanner) |
+| **Mac App Trust Check** | 5 read-only macOS checks (`spctl`, `codesign --entitlements`, App Sandbox, `Info.plist`) | [Repo](https://github.com/Sophon-LLC/mac-app-trust-check) |
+| **Two Green Branches -> Broken Main** | Minimal zero-dep Git + Node repro: 2 green PRs, 0 conflicts, runtime `TypeError` on merge | [Repo](https://github.com/Sophon-LLC/two-green-branches-broken-main) |
+
+Unified browser suite: [tools.heycue.io](https://tools.heycue.io/?lang=en)
 
 ## Install as an Agent Skill (Claude Code, Codex, Cursor, Antigravity, Windsurf)
 
