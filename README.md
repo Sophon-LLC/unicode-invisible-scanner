@@ -41,7 +41,7 @@ Unified browser suite: [tools.heycue.io](https://tools.heycue.io/?lang=en)
 
 ## Install as an Agent Skill (Claude Code, Codex, Cursor, Antigravity, Windsurf, OpenClaw)
 
-This scanner is bundled as the MIT `unicode-invisible-scanner` skill in [`Sophon-LLC/agent-plugins`](https://github.com/Sophon-LLC/agent-plugins) (`v1.14.2`, 16 zero-dependency MIT skills) and [`Sophon-LLC/cue-office-antigravity`](https://github.com/Sophon-LLC/cue-office-antigravity) (`13` skills + `114 KB` SEP-1865 UI), and exposed as `scan_invisible_unicode` in [`Sophon-LLC/sophon-mcp`](https://github.com/Sophon-LLC/sophon-mcp) (hosted stateless remote MCP: `https://mcp.cueoffice.ai/mcp?toolset=core`):
+This scanner is bundled as the MIT `unicode-invisible-scanner` skill in [`Sophon-LLC/agent-plugins`](https://github.com/Sophon-LLC/agent-plugins) (`v1.14.3`, 16 zero-dependency MIT skills) and [`Sophon-LLC/cue-office-antigravity`](https://github.com/Sophon-LLC/cue-office-antigravity) (`13` skills + `114 KB` SEP-1865 UI), and exposed as `scan_invisible_unicode` in [`Sophon-LLC/sophon-mcp`](https://github.com/Sophon-LLC/sophon-mcp) (hosted stateless remote MCP: `https://mcp.cueoffice.ai/mcp?toolset=core`):
 
 ```bash
 claude plugin marketplace add Sophon-LLC/agent-plugins
