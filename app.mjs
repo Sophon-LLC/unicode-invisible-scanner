@@ -25,6 +25,8 @@ const I18N = {
     mTag: "标签指令",
     payloadHead: "解码出的 Unicode 标签区暗藏明文：",
     cleanPreviewTitle: "清洗后纯净文本预览：",
+    inlineCopyBtn: "复制纯净文本",
+    inlineCopied: "已复制 ✓",
     receiptBtn: "生成工作群防坑提醒卡 (PNG · 零原文)",
     receiptReady: "已生成工作群防坑提醒卡（不含粘贴原文与解码暗文，可直接转发）",
     receiptDownload: "下载 PNG",
@@ -55,6 +57,8 @@ const I18N = {
     mTag: "Unicode Tags",
     payloadHead: "Decoded hidden Unicode Tag message:",
     cleanPreviewTitle: "Cleaned plain-text preview:",
+    inlineCopyBtn: "Copy Clean Text",
+    inlineCopied: "Copied ✓",
     receiptBtn: "Export Team Warning Card (PNG)",
     receiptReady: "Zero-text team warning card ready (never includes pasted text or payload)",
     receiptDownload: "Download PNG",
@@ -113,10 +117,22 @@ function renderScan() {
     .join("");
 
   const cleanBox = !res.clean
-    ? `<div class="clean-preview"><h3>${esc(d.cleanPreviewTitle)}</h3><pre id="clean-preview-text">${esc(res.cleanedText)}</pre></div>`
+    ? `<div class="clean-preview"><div class="clean-preview-head"><h3>${esc(d.cleanPreviewTitle)}</h3><button type="button" class="btn btn-primary" id="btn-inline-clean-copy" style="padding:5px 12px;font-size:12px;">${esc(d.inlineCopyBtn)}</button></div><pre id="clean-preview-text">${esc(res.cleanedText)}</pre></div>`
     : "";
 
   resultRoot.innerHTML = verdict + metrics + payload + `<div class="xray" id="xray-box">${xrayInner}</div>` + cleanBox;
+  const inlineCopy = document.getElementById("btn-inline-clean-copy");
+  if (inlineCopy) {
+    inlineCopy.addEventListener("click", async () => {
+      if (!lastScan) return;
+      inlineCopy.dataset.lastCopied = lastScan.cleanedText;
+      try { await navigator.clipboard.writeText(lastScan.cleanedText); } catch {}
+      inlineCopy.textContent = I18N[lang].inlineCopied;
+      setTimeout(() => {
+        if (document.body.contains(inlineCopy)) inlineCopy.textContent = I18N[lang].inlineCopyBtn;
+      }, 1600);
+    });
+  }
 }
 
 function applyLang(next, { swapDemo = false } = {}) {

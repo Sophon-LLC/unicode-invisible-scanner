@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0E0E10">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none';">
   <title>Invisible Unicode &amp; Prompt-Tag Scanner - 0 Bytes Uploaded | Cue Local Trust Suite</title>
@@ -43,6 +44,7 @@
       --mono: "SF Mono", ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.78); outline-offset: 2px; }
     body { background: var(--paper); color: var(--ink); font: 15px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
     main { max-width: 1120px; margin: 0 auto; padding: 32px clamp(16px, 4vw, 36px) 80px; }
     .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--rule); font-size: 12px; color: var(--muted); }
@@ -86,7 +88,8 @@
     .chip-bidi_control { background: rgba(239, 68, 68, 0.18); color: #FCA5A5; border: 1px solid rgba(248, 113, 113, 0.38); }
     .chip-unicode_tag { background: rgba(168, 85, 247, 0.18); color: #D8B4FE; border: 1px solid rgba(192, 132, 252, 0.38); }
     .clean-preview { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--rule); }
-    .clean-preview h3 { font-size: 13px; color: var(--ok); margin-bottom: 6px; }
+    .clean-preview-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .clean-preview h3 { font-size: 13px; color: var(--ok); margin: 0; }
     .clean-preview pre { font: 13px/1.6 var(--mono); background: var(--inset); color: #E5E7EB; border: 1px solid var(--rule); padding: 11px 13px; border-radius: 10px; white-space: pre-wrap; word-break: break-word; }
     .receipt-box { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--rule); }
     .receipt-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 12.5px; color: var(--ok); font-weight: 600; }
