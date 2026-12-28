@@ -68,8 +68,9 @@
     button.btn-primary:hover, a.btn-primary:hover { background: #E5E7EB; border-color: #E5E7EB; }
     button.btn-accent { background: #FFFFFF; border-color: #FFFFFF; color: #0F1115; font-weight: 600; padding: 9px 16px; border-radius: 12px; }
     button.btn-accent:hover { background: #E5E7EB; border-color: #E5E7EB; }
-    textarea#text-input { width: 100%; min-height: 220px; font: 14px/1.68 var(--mono); padding: 13px; border: 1px solid var(--rule); border-radius: 12px; background: var(--inset); color: var(--ink); resize: vertical; }
+    textarea#text-input { width: 100%; min-height: 220px; font: 14px/1.68 var(--mono); padding: 13px; border: 1px solid var(--rule); border-radius: 12px; background: var(--inset); color: var(--ink); resize: vertical; transition: border-color 0.15s ease, background 0.15s ease; }
     textarea#text-input:focus { outline: 2px solid rgba(255, 255, 255, 0.28); border-color: var(--ring); }
+    textarea#text-input.drag-over { border-style: dashed; border-color: #34D399; background: rgba(16, 185, 129, 0.08); }
     .actions { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
     .verdict { border: 1px solid var(--rule); border-left-width: 3px; padding: 15px 17px; border-radius: 12px; margin-bottom: 14px; background: var(--inset); }
     .verdict.FOUND { border-color: var(--danger-bd); border-left-color: var(--danger); background: var(--danger-bg); color: var(--danger); }
@@ -127,7 +128,7 @@
           <button type="button" class="btn" id="btn-demo" data-i18n="demoBtn">Load 3-Trap Demo</button>
           <button type="button" class="btn" id="btn-clear" data-i18n="clearBtn">Clear</button>
         </div>
-        <textarea id="text-input" spellcheck="false"></textarea>
+        <textarea id="text-input" spellcheck="false" placeholder="Paste or drop a local .txt / .md / .json file here (stays strictly in local RAM)..."></textarea>
         <div class="actions">
           <button type="button" class="btn btn-accent" id="btn-clean-copy" data-i18n="cleanCopyBtn">Strip &amp; Copy Clean Text</button>
           <button type="button" class="btn" id="btn-replace" data-i18n="replaceBtn">Replace Editor with Clean Text</button>
